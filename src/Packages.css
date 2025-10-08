@@ -1,0 +1,14 @@
+
+.hover-div {
+  width: 220px;
+  height: 200px;
+  background-color: lightblue; 
+  border-radius: 5px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.hover-div:hover {
+  transform: scale(1.08); 
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.3); 
+}
