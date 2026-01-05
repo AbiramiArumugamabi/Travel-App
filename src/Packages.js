@@ -1,7 +1,8 @@
-import './Packages.css';
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import "./Packages.css";
 
 const packages = [
-  
   {
     name: "FRIENDS GETAWAY",
     price: 9000,
@@ -24,9 +25,8 @@ const packages = [
       "City Sightseeing",
       "Daily Breakfast",
       "24/7 Support",
-      "Evening Compfire",
-      "Complimentary Refreshment"
-
+      "Evening Campfire",
+      "Complimentary Refreshment",
     ],
   },
   {
@@ -35,7 +35,7 @@ const packages = [
     features: [
       "5 Nights Luxury Resort Stay",
       "Candle Light Dinner",
-      "Customized love Notes",
+      "Customized Love Notes",
       "Couple Spa Session",
       "Private Airport Transfers",
       "Island Hopping Tour",
@@ -57,41 +57,37 @@ const packages = [
 ];
 
 const Packages = () => {
+  const [backendPackages, setBackendPackages] = useState([]);
+
+  useEffect(() => {
+    // Fetch packages from backend
+    axios
+      .get("http://localhost:8081/api/packages")
+      .then((res) => setBackendPackages(res.data))
+      .catch((err) => console.error("Failed to fetch packages", err));
+  }, []);
+
+  // Merge hardcoded packages + backend packages
+  const allPackages = [...packages, ...backendPackages];
+
   return (
-    <div style={{ padding: "50px", textAlign: "center" , }}>
-      <h1 style={{ color: "#050505ff" }}>OUR TRAVEL PACKAGES</h1>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          flexWrap: "wrap",
-          marginTop: "30px",
-        }}
-      >
-        {packages.map((pkg) => (
-          <div
-            key={pkg.name}
-            style={{
-              border: "1px solid #ccc",
-              borderRadius: "10px",
-              width: "280px",
-              margin: "15px",
-              padding: "20px",
-              textAlign: "center",
-              backgroundColor: "#032c441c",
-              color: "#020202ff",
-            }}
-          >
-            <h3 style={{ color: "#ff2407fd" }}>{pkg.name}</h3>
-            <p><b>This Package Includes:</b></p>
-            <ul style={{ textAlign: "left" }}>
-              {pkg.features.map((feature, index) => (
-                <li key={index}>{feature}</li>
+    <div className="packages-container">
+      <h1 className="packages-title">OUR TRAVEL PACKAGES</h1>
+
+      <div className="packages-grid">
+        {allPackages.map((pkg, index) => (
+          <div className="package-card" key={pkg.id || pkg.name || index}>
+            <h3 className="package-name">{pkg.name}</h3>
+
+            <p className="package-subtitle"><b>This Package Includes:</b></p>
+
+            <ul className="package-features">
+              {pkg.features.map((feature, i) => (
+                <li key={i}>{feature}</li>
               ))}
             </ul>
-            <p style={{ fontSize: "18px", fontWeight: "bold", color: "#2d0dbdff " }}>
-              Price: ₹{pkg.price.toLocaleString("en-IN")}
-            </p>
+
+            <p className="package-price">₹{pkg.price.toLocaleString("en-IN")}</p>
           </div>
         ))}
       </div>

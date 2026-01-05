@@ -1,0 +1,80 @@
+.navbar {
+  height: 70px;
+  background: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* LEFT */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.logo {
+  margin-right: 10px;
+  color: #000;
+}
+
+/* LINKS */
+.nav-link {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #6366f1;
+  left: 0;
+  bottom: -6px;
+  transition: 0.3s;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* RIGHT */
+.nav-right {
+  display: flex;
+  gap: 15px;
+}
+
+/* BUTTONS */
+.nav-btn {
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.admin {
+  background: #000;
+  color: #fff;
+}
+
+.user {
+  background: #6366f1;
+  color: #fff;
+}
+
+.register {
+  border: 2px solid #6366f1;
+  color: #6366f1;
+}
+
+.nav-btn:hover {
+  transform: translateY(-2px);
+}

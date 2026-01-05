@@ -12,35 +12,53 @@ import Packages from './Packages';
 import Gallary from './Gallary';
 import Booking from './Booking';
 import Reviews from './Reviews';
-import Contact from './Contact';
+import Contact from './Contact'; 
+import Checkout from "./Checkout";
+import OrderSuccess from "./OrderSuccess";
+import Login from "./Login";
+import AdminLogin from "./AdminLogin";
+import BookingList from "./Bookinglist";
+import Register from './Register';
+import AddPackage from "./AddPackage";
+import AdminDashboard from './AdminDashboard';
+
 
 function App() {
   return (
-    <Router style={{padding:"60px"}}>
-      <div>
-        <Navbar />
+    <Router>
+      <Navbar />
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/destination" element={<Destination />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/packages" element={<Packages />} /> 
-            <Route path="/gallary" element={<Gallary />} />
-            <Route path="/booking" element={<Booking />} />
-            <Route path="/review" element={<Reviews />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-          
-          <Destination/>
-          <About/>
-          <Packages/>
-          <Gallary/>
-          <Booking/>
-          <Reviews/>
-          <Contact/>
-        </div>
-      </div>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/destination" element={<Destination />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/packages" element={<Packages />} />
+        <Route path="/gallary" element={<Gallary />} />
+        <Route path="/review" element={<Reviews />} />
+        <Route path="/contact" element={<Contact />} />
+
+        {/* AUTH */}
+        <Route path="/Login" element={<Login />} />
+        <Route path="/Register" element={<Register />} />
+        <Route path="/AdminLogin" element={<AdminLogin />} />
+
+        {/* BOOKING */}
+        <Route path="/Booking" element={<Booking />} />
+        <Route path="/BookingList" element={<BookingList />} />
+
+        {/* PAYMENT */}
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/ordersuccess" element={<OrderSuccess />} />
+        <Route path="/AddPackage" element={<AddPackage />} />
+        <Route path="/AdminDashboard" element={<AdminDashboard/>} />
+      </Routes>
+      <Destination/>
+      <About/>
+      <Packages/>
+      <Gallary/>
+      <Reviews/>
+      <Contact/>
+
     </Router>
   );
 }

@@ -1,61 +1,41 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import "./Navbar.css";
+
 function Navbar() {
   return (
-    <nav className="navbar navbar-expand-lg bg-body-tertiary">
-      <div className="container-fluid">
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarTogglerDemo01"
-          aria-controls="navbarTogglerDemo01"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
-        <div className="collapse navbar-collapse" id="navbarTogglerDemo01">
-          <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-            <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="/">Home</a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="/Destination">Destination</a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="/About">About Us</a>
-            </li>
-             <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="/Packages">Packages</a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="/Gallary">Gallary</a>
-            </li>
-           
-            <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="/Booking">Booking Page</a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="/Review">Review</a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="/Contact">Contact</a>
-            </li>
+    <nav className="navbar">
 
-          </ul>
-          <form className="d-flex" role="search">
-            <input
-              className="form-control me-2"
-              type="search"
-              placeholder="Search"
-              aria-label="Search"
-            />
-            <button className="btn btn-outline-success" type="submit">
-              Search
-            </button>
-          </form>
-        </div>
+      {/* LEFT SIDE */}
+      <div className="nav-left">
+        <h2 style={{color:"black"}}className="logo">✈️ WAY TO JOY</h2>
+
+        <Link to="/" className="nav-link">Home</Link>
+        <Link to="/destination" className="nav-link">Destination</Link>
+        <Link to="/about" className="nav-link">About</Link>
+        <Link to="/package" className="nav-link">Package</Link>
+        <Link to="/gallary" className="nav-link">Gallary</Link>
+        <Link to="/review" className="nav-link">Reviews</Link>
+        <Link to="/contact" className="nav-link">Contact</Link>
       </div>
+
+      {/* RIGHT SIDE */}
+      <div className="nav-right">
+        <Link to="/adminlogin" className="nav-btn admin">
+          Admin Login
+        </Link>
+
+        <Link to="/login" className="nav-btn user">
+          User Login
+        </Link>
+
+        <Link to="/register" className="nav-btn register">
+          Register
+        </Link>
+      </div>
+
     </nav>
   );
 }
+
 export default Navbar;

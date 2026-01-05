@@ -1,10 +1,10 @@
-import Travelogo from './travelogo.png';
+import Travellogo from './Travellogo2.jpg';
 
 
 function Home() {
     return (
         <div>
-            <img style={{ height: '600px',width: '1350px'}} src = {Travelogo}/>
+            <img style={{ height: '800px',width: '1492px'}} src = {Travellogo}/>
         </div>
     );
 }
